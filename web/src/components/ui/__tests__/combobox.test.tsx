@@ -487,14 +487,14 @@ describe('custom-value ComboboxInput viewport positioning', () => {
     }
   })
 
-  it('compensates fixed coordinates when portaled inside a transformed dialog ancestor', async () => {
+  const dialogStyles = [
+    { transform: 'translate(-50%, -50%)' },
+    { translate: '-50% -50%' },
+  ]
+  it.each(dialogStyles)('positions the popup with %o', async (style) => {
     const user = userEvent.setup()
     render(
-      <div
-        role='dialog'
-        data-testid='transformed-dialog'
-        style={{ transform: 'translate(-50%, -50%)' }}
-      >
+      <div role='dialog' data-testid='transformed-dialog' style={style}>
         <ComboboxInput
           options={manyModelOptions}
           value=''

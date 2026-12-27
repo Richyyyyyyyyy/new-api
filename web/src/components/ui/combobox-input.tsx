@@ -72,6 +72,7 @@ function getFixedContainingBlock(container: HTMLElement): HTMLElement | null {
     const style = window.getComputedStyle(node)
     if (
       (style.transform && style.transform !== 'none') ||
+      (style.translate && style.translate !== 'none') ||
       (style.perspective && style.perspective !== 'none') ||
       (style.filter && style.filter !== 'none') ||
       (style.backdropFilter && style.backdropFilter !== 'none') ||
